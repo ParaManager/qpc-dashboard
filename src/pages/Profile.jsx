@@ -62,13 +62,10 @@ export default function Profile({ user, profile, athletes, coaches, employees, r
     } else if (role === 'admin' && profile?.employee_id) {
       const d = employees?.find(e => String(e.id) === String(profile.employee_id))
       setPersonData(d || null)
-    } else if (role === 'admin' || role === 'employee') {
-      // Fallback: match by qss or name if employee_id not set yet
-      const d = employees?.find(e =>
-        (profile?.qid && e.qss_number === profile.qid) ||
-        e.email === profile?.email
-      )
-      setPersonData(d || null)
+    } else {
+      // No linked record: show the account's own details only — never
+      // guess another person's record by QSS/email.
+      setPersonData(null)
     }
   }
 
