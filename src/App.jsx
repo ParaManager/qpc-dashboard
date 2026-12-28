@@ -888,7 +888,7 @@ export default function App() {
   )
   if (!isAdmin && !profile) return <NoProfileScreen />
   if (!isAdmin && userStatus === 'pending')  return <PendingScreen />
-  if (!isAdmin && userStatus === 'rejected') return <RejectedScreen profile={profile} />
+  if (userStatus === 'rejected') return <RejectedScreen profile={profile} />
 
   const roleColor = ROLE_COLORS[role]
   const roleIcon  = ROLE_ICONS[role]
