@@ -24,6 +24,7 @@ import { logAdminActivity } from '../lib/adminActivity'
 import CareerHistory from '../components/CareerHistory.jsx'
 import { useLang, translateCountry } from '../lib/LangContext.jsx'
 import AthleteCardButton from '../components/AthleteCard'
+import CoachStatusButton from '../components/CoachStatusButton'
 
 const DOC_TYPES  = [
   'Photo',
@@ -2611,6 +2612,9 @@ ${myDocs.length > 0 ? `<div class="section">
             <button className="action-btn action-btn-edit" onClick={() => setForm('edit')}><i className="ti ti-pencil" /> {tx('actions.edit','Edit')}</button>
             <button className="action-btn action-btn-delete" onClick={() => setConfirm(true)}><i className="ti ti-trash" /> {tx('actions.delete','Delete')}</button>
           </>}
+          {profile?.role === 'coach' && !isAllAthletesView && (
+            <CoachStatusButton athlete={a} lang={lang} onSaved={onRefresh} />
+          )}
           <button className="action-btn action-btn-edit" onClick={() => exportAthleteProfilePDF(a, coach, myResults, myDocs, myEvents)}
             style={{ borderColor:'#c0392b', color:'#c0392b' }}
             onMouseEnter={e => { e.currentTarget.style.background='#fdecea' }}
